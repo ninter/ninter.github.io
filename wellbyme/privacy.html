@@ -47,7 +47,7 @@
 
 <h2>3. Datos que registras y dónde se guardan</h2>
 <p>Solo los que tú introduces voluntariamente: nombre o apodo y fecha de nacimiento (opcionales), lecturas de presión arterial, pulso y glucosa con fecha, contexto y notas, citas, medicamentos y registro de tomas, exámenes con resultados en texto y archivos adjuntos (PDF o imágenes) que tú eliges, recordatorios y preferencias. La app conserva además un registro técnico de operaciones (tipo de registro, identificador y fecha) <strong>sin valores clínicos</strong>, durante 180 días.</p>
-<p><strong>Todos esos datos de salud se guardan exclusivamente en tu dispositivo</strong>, en el almacenamiento privado de la app. WellByMe no tiene cuentas, no envía tus datos de salud a PupusasDev ni a terceros, no usa analítica ni herramientas de seguimiento, y excluye sus datos de las copias automáticas en la nube de Android y de la transferencia entre dispositivos. Todo funciona sin conexión.</p>
+<p><strong>Todos esos datos de salud se guardan exclusivamente en tu dispositivo</strong>, en el almacenamiento privado de la app. WellByMe no tiene cuentas, no envía tus datos de salud a PupusasDev ni a terceros, no usa analítica ni herramientas de seguimiento, y excluye sus datos de las copias automáticas en la nube de Android y de la transferencia entre dispositivos. El registro y la gestión de tus datos de salud (lecturas, medicamentos, citas, exámenes, recordatorios, reportes y respaldos) funcionan sin conexión a Internet. Solo la publicidad y la gestión del consentimiento publicitario pueden necesitar conexión.</p>
 
 <h2>4. Publicidad: Google AdMob</h2>
 <p>WellByMe es gratuita y se financia con <strong>un banner de Google AdMob</strong> en la pantalla de Inicio, identificado como «Publicidad». No se muestran anuncios en formularios, medicamentos, exámenes, recordatorios, reportes, respaldos ni pantallas de consentimiento, y no hay anuncios de pantalla completa, de apertura ni emergentes.</p>
@@ -56,33 +56,40 @@
 <li><strong>Tus datos de salud nunca se usan para publicidad.</strong> La solicitud de anuncio no incluye datos de salud, diagnósticos, medicamentos, mediciones, contenido de documentos ni ningún dato que tú registres, y esos datos no se usan para segmentar anuncios.</li>
 <li><strong>Sin ID de publicidad.</strong> La app no usa el identificador de publicidad de Android (el permiso está retirado).</li>
 <li><strong>Qué trata Google.</strong> Para entregar el anuncio, medir su funcionamiento y prevenir fraude, el SDK de Google Mobile Ads puede tratar datos técnicos: la dirección IP (con la que puede estimarse la ubicación aproximada), interacciones con el anuncio (impresiones, toques), información de diagnóstico y rendimiento (por ejemplo, registros de fallos) e identificadores del dispositivo o de la instalación distintos del ID de publicidad. «No personalizado» <strong>no significa</strong> que Google no trate ningún dato. Ese tratamiento lo rigen las políticas de Google: <a href="https://policies.google.com/privacy" rel="noopener">Política de privacidad de Google</a> y <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">cómo Google usa la información de sitios o apps que usan sus servicios</a>.</li>
-<li>La publicidad requiere conexión a Internet. Sin conexión, sin consentimiento o sin anuncios disponibles, el espacio publicitario no se muestra y la app funciona igual.</li>
+<li>La publicidad requiere conexión a Internet. Sin conexión o sin anuncios disponibles, el espacio publicitario no se muestra y la app funciona igual. Rechazar o retirar el consentimiento no implica necesariamente que desaparezca toda la publicidad: según tu región y tu elección, Google puede seguir permitiendo solicitudes de anuncios limitadas (no personalizadas) y tratando los datos técnicos descritos arriba, conforme a la ley aplicable y a sus políticas.</li>
 </ul>
 
 <h2>5. Consentimiento y preferencias de privacidad</h2>
-<p>Donde la ley lo exige (por ejemplo, en el Espacio Económico Europeo y el Reino Unido), WellByMe usa la plataforma de mensajes de usuario de Google (<strong>User Messaging Platform, UMP</strong>) para pedir tu consentimiento. No se solicitan anuncios hasta que se cumplan las condiciones de consentimiento aplicables. Cuando corresponda, podrás revisar o cambiar tu elección en <strong>Configuración → Privacidad de anuncios</strong>. Además, WellByMe te pide aceptar el tratamiento local de tus datos de salud la primera vez que la usas y cada vez que cambia este texto.</p>
+<p>WellByMe usa la plataforma de mensajes de usuario de Google (<strong>User Messaging Platform, UMP</strong>) y muestra el mensaje que corresponda según tu ubicación y la ley aplicable. No se inicia el SDK de anuncios ni se solicita ningún anuncio hasta que UMP indique que es posible hacerlo. Si no hay conexión o UMP falla, se usa el último estado de consentimiento guardado; si no existe ninguno, no se muestran anuncios.</p>
+<ul>
+<li><strong>Espacio Económico Europeo, Reino Unido y Suiza:</strong> se te pide <strong>consentimiento</strong> previo (opt-in) mediante el formulario de UMP, que podrás revisar o cambiar después.</li>
+<li><strong>Estados Unidos (estados con leyes de privacidad aplicables):</strong> el modelo es de <strong>exclusión voluntaria</strong> (opt-out), no de consentimiento previo. Cuando la ley lo exija, UMP mostrará las opciones de privacidad correspondientes (por ejemplo, limitar el uso de datos o excluirte de su venta o intercambio).</li>
+<li>Cuando UMP indique que existe un formulario de opciones de privacidad, podrás abrirlo en <strong>Configuración → Privacidad de anuncios</strong>.</li>
+<li>La app solicita siempre anuncios no personalizados y no usa datos clínicos para publicidad, con independencia de tu elección.</li>
+</ul>
+<p>Además, WellByMe te pide aceptar el tratamiento local de tus datos de salud la primera vez que la usas y cada vez que cambia este texto.</p>
 
 <h2>6. Respaldo, exportación y compartición</h2>
 <ul>
-<li><strong>Respaldo:</strong> archivo cifrado con una contraseña que tú eliges (AES-256-GCM; clave derivada con PBKDF2-HMAC-SHA256). Se guarda donde tú indiques. Sin la contraseña no puede abrirse y PupusasDev no puede recuperarla.</li>
+<li><strong>Respaldo:</strong> archivo cifrado con una contraseña que tú eliges. Se guarda donde tú indiques. Sin la contraseña no puede abrirse y PupusasDev no puede recuperarla. Los respaldos nuevos usan el <strong>formato V2</strong>: cifrado autenticado por segmentos con la biblioteca Google Tink (AES-256-GCM con claves por flujo derivadas mediante HKDF-HMAC-SHA256), a partir de una clave obtenida de tu contraseña con PBKDF2-HMAC-SHA256 (600 000 iteraciones y sal aleatoria). La app también puede restaurar respaldos antiguos en <strong>formato V1</strong> (AES-GCM sobre el archivo completo, con clave derivada con PBKDF2-HMAC-SHA256 y la cabecera autenticada). En ambos formatos, una contraseña débil reduce la protección real.</li>
 <li><strong>Exportación:</strong> reportes PDF y archivos CSV o ZIP se generan en tu dispositivo. Solo salen de él si tú decides guardarlos o compartirlos mediante el selector del sistema, con la app y el destinatario que elijas.</li>
 </ul>
 
 <h2>7. Eliminación y control de tus datos</h2>
 <ul>
 <li>Puedes consultar, corregir y eliminar cualquier registro dentro de la app.</li>
-<li>Puedes <strong>borrar todos tus datos</strong> desde Seguridad y respaldos. Desinstalar la app también elimina los datos del dispositivo. Los respaldos y exportaciones que hayas guardado fuera de la app los gestionas tú.</li>
-<li>Como PupusasDev no recibe tus datos de salud, las solicitudes sobre ellos se resuelven directamente en la app. Para los datos que Google trata a causa de la publicidad, consulta la política de Google y sus controles de anuncios (<a href="https://myadcenter.google.com/" rel="noopener">Mi Centro de anuncios</a>). Otros derechos aplicables según tu país podrás ejercerlos escribiendo a <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a>.</li>
+<li>Puedes <strong>borrar todos tus datos</strong> desde Seguridad y respaldos (base de datos, adjuntos, archivos temporales generados, alarmas, notificaciones y preferencias). Desinstalar la app también elimina los datos del dispositivo. Los respaldos y exportaciones que hayas guardado fuera de la app los gestionas tú.</li>
+<li>Puedes escribir a <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a> para cualquier consulta o solicitud sobre privacidad, incluido el ejercicio de los derechos que te reconozca la ley aplicable en tu país; no estás limitado a las funciones de la app. Como PupusasDev no recibe tus datos de salud, en general no puede acceder a ellos ni borrarlos por ti, pero atenderá tu solicitud y te orientará. Para los datos que Google trata a causa de la publicidad, consulta también la política de Google y sus controles de anuncios (<a href="https://myadcenter.google.com/" rel="noopener">Mi Centro de anuncios</a>).</li>
 </ul>
 
 <h2>8. Notificaciones y permisos</h2>
-<p>Los recordatorios son notificaciones locales; por defecto no muestran detalles en la pantalla bloqueada. Permisos: notificaciones, alarmas exactas (opcional, para recordatorios a la hora exacta), reinicio del dispositivo (para reprogramar recordatorios), biometría (bloqueo opcional) y acceso a Internet y estado de red (solo para mostrar publicidad).</p>
+<p>Los recordatorios son notificaciones locales; por defecto no muestran detalles en la pantalla bloqueada. Permisos: notificaciones, alarmas exactas (opcional, para recordatorios a la hora exacta), reinicio del dispositivo (para reprogramar recordatorios), biometría (bloqueo opcional) y acceso a Internet y estado de red (solo para mostrar publicidad y gestionar el consentimiento). La app no solicita ubicación, contactos, cámara ni micrófono, ni el identificador de publicidad. Algunas bibliotecas del sistema añaden permisos técnicos menores, como mantener el dispositivo activo brevemente para tareas de recordatorios.</p>
 
 <h2>9. Seguridad</h2>
 <p>Almacenamiento privado de la app, bloqueo opcional con biometría o bloqueo de pantalla, miniatura de «Recientes» oculta cuando el bloqueo está activo y respaldo cifrado.</p>
 
 <h2>10. Menores</h2>
-<p>WellByMe está dirigida a personas de <strong>18 años o más</strong>. No está dirigida a menores de 18 años y no se ofrece a niños. Si crees que un menor la está usando, ten en cuenta que los datos de salud permanecen solo en su dispositivo y que puede borrarlos desde la app.</p>
+<p>WellByMe está dirigida a personas de <strong>18 años o más</strong>. No está dirigida a menores de 18 años y no se ofrece a niños. La app no verifica la edad de quien la usa ni bloquea el acceso a menores. Si crees que un menor la está usando, ten en cuenta que los datos de salud permanecen solo en su dispositivo y que puede borrarlos desde la app; también puedes escribir a <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a>.</p>
 
 <h2>11. Cambios</h2>
 <p>Si esta política cambia de forma relevante, la app volverá a pedir tu consentimiento y se actualizará la fecha de este documento.</p>
