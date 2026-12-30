@@ -71,11 +71,18 @@
 </ul>
 
 <h2>5. Consentimiento y preferencias de privacidad</h2>
-<p>WellByMe usa la plataforma de mensajes de usuario de Google (<strong>User Messaging Platform, UMP</strong>) y muestra el mensaje que corresponda según tu ubicación y la ley aplicable. No se inicia el SDK de anuncios ni se solicita ningún anuncio hasta que UMP indique que es posible hacerlo. Si no hay conexión o UMP falla, se usa el último estado de consentimiento guardado; si no existe ninguno, no se muestran anuncios.</p>
+<p><strong>Tu decisión sobre la publicidad es independiente</strong> de tu consentimiento para los datos de salud. Tras el consentimiento de salud, WellByMe te muestra una pantalla aparte, «Tu privacidad, tu decisión», con dos botones del mismo peso visual: «Aceptar publicidad» y «Continuar sin publicidad». No hay ninguna opción preseleccionada y todas las funciones de salud siguen disponibles decidas lo que decidas.</p>
+<ul>
+<li><strong>Sin decisión o si eliges «Continuar sin publicidad»:</strong> WellByMe no inicia UMP, no inicializa el SDK de Google Mobile Ads y no solicita ningún anuncio; por lo tanto, en ese caso WellByMe no envía a Google datos técnicos para publicidad.</li>
+<li><strong>Si eliges «Aceptar publicidad»:</strong> WellByMe usa la plataforma de mensajes de usuario de Google (<strong>User Messaging Platform, UMP</strong>), muestra el mensaje que corresponda según tu ubicación y la ley aplicable y, solo cuando UMP indique que es posible, inicia el SDK y solicita anuncios no personalizados. Si no hay conexión o UMP falla, se usa el último estado de consentimiento guardado por UMP; si no existe ninguno, no se muestran anuncios.</li>
+<li><strong>Cambiar de opinión:</strong> en <strong>Configuración → Publicidad</strong> puedes activar o desactivar la publicidad cuando quieras. Al desactivarla se retira el banner y no se piden más anuncios. Esto <strong>no elimina</strong> la información que Google ya haya procesado; para ello consulta los controles de Google.</li>
+<li>WellByMe guarda en tu dispositivo tu decisión, la fecha y la versión del texto mostrado (versión actual de la decisión publicitaria: 1).</li>
+</ul>
+<p>
 <ul>
 <li><strong>Espacio Económico Europeo, Reino Unido y Suiza:</strong> se te pide <strong>consentimiento</strong> previo (opt-in) mediante el formulario de UMP, que podrás revisar o cambiar después.</li>
 <li><strong>Estados Unidos (estados con leyes de privacidad aplicables):</strong> el modelo es de <strong>exclusión voluntaria</strong> (opt-out), no de consentimiento previo. Cuando la ley lo exija, UMP mostrará las opciones de privacidad correspondientes (por ejemplo, limitar el uso de datos o excluirte de su venta o intercambio).</li>
-<li>Cuando UMP indique que existe un formulario de opciones de privacidad, podrás abrirlo en <strong>Configuración → Privacidad de anuncios</strong>.</li>
+<li>Si aceptaste la publicidad y UMP indica que existe un formulario de opciones de privacidad, podrás abrirlo en <strong>Configuración → Privacidad de anuncios</strong>.</li>
 <li>La app solicita siempre anuncios no personalizados y no usa datos clínicos para publicidad, con independencia de tu elección.</li>
 </ul>
 <p>Además, WellByMe te pide aceptar el tratamiento local de tus datos de salud la primera vez que la usas y cada vez que cambia este texto.</p>
@@ -96,7 +103,7 @@
 <li><strong>Rectificación:</strong> edita cualquier registro.</li>
 <li><strong>Cancelación y olvido:</strong> elimina un registro o borra todos tus datos locales desde Seguridad y respaldos.</li>
 <li><strong>Portabilidad:</strong> exporta un respaldo cifrado, un PDF o un CSV.</li>
-<li><strong>Oposición y limitación:</strong> puedes dejar de registrar datos, desactivar recordatorios y, cuando UMP lo ofrezca para tu región, cambiar tu elección sobre anuncios en Configuración → Privacidad de anuncios.</li>
+<li><strong>Oposición y limitación:</strong> puedes dejar de registrar datos, desactivar recordatorios y, aceptar o retirar la publicidad en Configuración → Publicidad y, cuando UMP lo ofrezca para tu región, cambiar tu elección de Google en Configuración → Privacidad de anuncios.</li>
 <li><strong>Retirar tu aceptación:</strong> borra todos tus datos o desinstala la app. La elección sobre anuncios se cambia como se indica arriba; los datos que Google ya haya recibido se rigen por sus controles.</li>
 </ul></li>
 <li>Por correo, indica qué quieres hacer (consultar, corregir, borrar, exportar u oponerte) y la versión de la app. <strong>No envíes datos de salud por correo.</strong> PupusasDev responderá en un plazo de <strong>20 días hábiles</strong>, prorrogable por otros 20 días hábiles por causas justificadas.</li>

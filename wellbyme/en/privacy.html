@@ -71,11 +71,18 @@
 </ul>
 
 <h2>5. Consent and privacy choices</h2>
-<p>WellByMe uses Google's <strong>User Messaging Platform (UMP)</strong> and shows the message that applies based on your location and applicable law. The ads SDK is not started and no ad is requested until UMP indicates it is possible. If there is no connection or UMP fails, the last stored consent state is used; if there is none, no ads are shown.</p>
+<p><strong>Your advertising decision is independent</strong> from your consent for health data. After the health consent, WellByMe shows a separate screen, "Tu privacidad, tu decisión" (Your privacy, your decision), with two buttons of equal visual weight: "Aceptar publicidad" (Accept advertising) and "Continuar sin publicidad" (Continue without advertising). No option is preselected and all health features remain available whatever you decide.</p>
+<ul>
+<li><strong>No decision, or if you choose "Continue without advertising":</strong> WellByMe does not start UMP, does not initialize the Google Mobile Ads SDK and does not request any ad; in that case WellByMe sends no technical data to Google for advertising.</li>
+<li><strong>If you choose "Accept advertising":</strong> WellByMe uses Google's <strong>User Messaging Platform (UMP)</strong>, shows the message that applies based on your location and applicable law and, only when UMP indicates it is possible, starts the SDK and requests non-personalized ads. If there is no connection or UMP fails, the last consent state stored by UMP is used; if there is none, no ads are shown.</li>
+<li><strong>Changing your mind:</strong> in <strong>Settings → Publicidad</strong> you can turn advertising on or off at any time. Turning it off removes the banner and no further ads are requested. This <strong>does not delete</strong> information Google has already processed; use Google's controls for that.</li>
+<li>WellByMe stores on your device your decision, its date and the version of the text shown (current advertising decision version: 1).</li>
+</ul>
+<p>
 <ul>
 <li><strong>European Economic Area, United Kingdom and Switzerland:</strong> you are asked for prior <strong>consent</strong> (opt-in) through the UMP form, which you can review or change later.</li>
 <li><strong>United States (states with applicable privacy laws):</strong> the model is <strong>opt-out</strong>, not prior consent. Where the law requires it, UMP will show the corresponding privacy options (for example, limiting data use or opting out of its sale or sharing).</li>
-<li>When UMP indicates a privacy options form exists, you can open it in <strong>Settings → Ad privacy</strong>.</li>
+<li>If you accepted advertising and UMP indicates a privacy options form exists, you can open it in <strong>Settings → Ad privacy</strong>.</li>
 <li>The app always requests non-personalized ads and does not use clinical data for advertising, regardless of your choice.</li>
 </ul>
 <p>WellByMe also asks you to accept the local processing of your health data the first time you use it and whenever this text changes.</p>
@@ -96,7 +103,7 @@
 <li><strong>Rectification:</strong> edit any record.</li>
 <li><strong>Cancellation and erasure:</strong> delete a record or delete all your local data from Security and backups.</li>
 <li><strong>Portability:</strong> export an encrypted backup, a PDF or a CSV.</li>
-<li><strong>Objection and limitation:</strong> you can stop recording data, turn off reminders and, when UMP offers it for your region, change your ad choice in Settings → Ad privacy.</li>
+<li><strong>Objection and limitation:</strong> you can stop recording data, turn off reminders and, accept or withdraw advertising in Settings → Publicidad and, when UMP offers it for your region, change your Google choice in Settings → Ad privacy.</li>
 <li><strong>Withdrawing your acceptance:</strong> delete all your data or uninstall the app. Your ad choice is changed as described above; data Google has already received is governed by Google's controls.</li>
 </ul></li>
 <li>By email, say what you want to do (view, correct, delete, export or object) and the app version. <strong>Do not send health data by email.</strong> PupusasDev will reply within <strong>20 business days</strong>, extendable by another 20 business days for justified reasons.</li>
