@@ -55,7 +55,7 @@
 <ul>
 <li><strong>Personal logging:</strong> storing and showing you your records, history and descriptive statistics. For this, the app asks you to accept the local processing of your health data the first time you use it.</li>
 <li><strong>Reminders:</strong> scheduling local dose and appointment alerts.</li>
-<li><strong>Backup and export:</strong> only when you start them (section 6).</li>
+<li><strong>Backup and export:</strong> only when you start them (section 7).</li>
 <li><strong>Advertising:</strong> showing one non-personalized Google AdMob banner and allowing Google to deliver it, measure its performance and prevent fraud, using the technical data described in section 4. It includes no health data.</li>
 <li>Your health data is not used for advertising, for the developer's own analytics, or to build profiles.</li>
 </ul>
@@ -63,38 +63,44 @@
 <h2>4. Advertising: Google AdMob</h2>
 <p>WellByMe is free and, only if you accept, supported by <strong>one Google AdMob banner</strong> on the Home screen, labeled "Publicidad" (advertising). No ads are shown in forms, medications, exams, reminders, reports, backups or consent screens, and there are no full-screen, app-open or pop-up ads.</p>
 <ul>
-<li><strong>Non-personalized ads.</strong> The app always requests non-personalized ads.</li>
+<li><strong>Non-personalized ads.</strong> The app always requests non-personalized ads, whatever your choice.</li>
 <li><strong>Your health data is never used for advertising.</strong> The ad request contains no health data, diagnoses, medications, measurements, document contents or anything you record, and such data is not used to target ads.</li>
 <li><strong>No advertising ID.</strong> The app does not use the Android advertising identifier (the permission is removed).</li>
-<li><strong>Advertising data: what Google processes.</strong> To deliver the ad, measure its performance and prevent fraud, the Google Mobile Ads SDK may process technical data: IP address (from which approximate location may be estimated), ad interactions (impressions, taps), diagnostics and performance information (for example, crash logs) and device or installation identifiers other than the advertising ID. "Non-personalized" <strong>does not mean</strong> Google processes no data. That processing is governed by Google's policies: <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites or apps that use its services</a>.</li>
-<li>Advertising needs an Internet connection. Without a connection or when no ad is available, the ad space is not shown and the app works the same. If you decline or withdraw advertising in WellByMe, the app stops requesting ads. What Google has already processed is governed by its policies and controls.</li>
+<li><strong>Advertising data: what Google processes.</strong> If you accept advertising, the Google Mobile Ads SDK and the UMP platform may process technical data to manage your consent, deliver the ad, measure its performance and prevent fraud: IP address (from which approximate location may be estimated), ad interactions (impressions, taps), diagnostics and performance information (for example, crash logs) and device or installation identifiers other than the advertising ID. <strong>This processing can happen after you accept advertising, during consent management with UMP and before any ad is shown</strong>, even if no ad is ultimately shown. "Non-personalized" <strong>does not mean</strong> Google processes no data. That processing is governed by Google's policies: <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites or apps that use its services</a>.</li>
+<li><strong>Advertising needs an Internet connection.</strong> Without a connection or when no ad is available, the ad space is not shown and the app works the same.</li>
 </ul>
 
 <h2>5. Consent and privacy choices</h2>
-<p><strong>Your advertising decision is independent</strong> from your consent for health data. After the health consent, WellByMe shows a separate screen, "Tu privacidad, tu decisión" (Your privacy, your decision), with two buttons of equal visual weight: "Aceptar publicidad" (Accept advertising) and "Continuar sin publicidad" (Continue without advertising). No option is preselected and all health features remain available whatever you decide.</p>
+<p><strong>Your advertising decision is prior, voluntary and independent</strong> from your consent for health data. After the health consent, WellByMe shows its own screen, "Tu privacidad, tu decisión" (Your privacy, your decision), with two buttons of equal visual weight: "Aceptar publicidad" (Accept advertising) and "Continuar sin publicidad" (Continue without advertising). No option is preselected and all health features remain available whatever you decide. <strong>This screen is shown in all regions</strong> and comes before any UMP form; the additional regional UMP forms (section 5, last bullet) do not replace it.</p>
 <ul>
 <li><strong>No decision, or if you choose "Continue without advertising":</strong> WellByMe does not start UMP, does not initialize the Google Mobile Ads SDK and does not request any ad; in that case WellByMe sends no technical data to Google for advertising.</li>
-<li><strong>If you choose "Accept advertising":</strong> WellByMe uses Google's <strong>User Messaging Platform (UMP)</strong>, shows the message that applies based on your location and applicable law and, only when UMP indicates it is possible, starts the SDK and requests non-personalized ads. If there is no connection or UMP fails, the last consent state stored by UMP is used; if there is none, no ads are shown.</li>
-<li><strong>Changing your mind:</strong> in <strong>Settings → Publicidad</strong> you can turn advertising on or off at any time. Turning it off removes the banner and no further ads are requested. This <strong>does not delete</strong> information Google has already processed; use Google's controls for that.</li>
+<li><strong>If you choose "Accept advertising":</strong> WellByMe uses Google's <strong>User Messaging Platform (UMP)</strong>, shows the message that applies based on your location and applicable law and, only when UMP indicates it is possible, starts the SDK and requests non-personalized ads. If there is no connection or UMP fails, the last consent state stored by UMP is used; if there is none, no ads are shown. As section 4 explains, Google may process technical data already during this process.</li>
+<li><strong>Withdrawing advertising:</strong> in <strong>Settings → Publicidad</strong> you can turn advertising on or off at any time. Turning it off removes the banner and the app stops requesting ads. <strong>If the SDK was already initialized, it may remain loaded in the app's memory until the process ends</strong>; it is not started again on later launches unless you accept again. WellByMe cannot guarantee that all technical activity of an already-initialized SDK stops during that interval, because it has not been able to verify it.</li>
+<li><strong>Three different things.</strong> (1) <em>Withdrawing advertising</em> stops new ad requests from WellByMe and deletes no data. (2) <em>Deleting local records</em> (one record, or "Delete all data" in Security and backups) deletes your local WellByMe data and also resets your advertising decision, so the app will ask again; it does not affect what Google has already processed. (3) <em>Requests about data Google has already processed</em> (access, deletion or others) must be directed to Google through its controls and contact channel (section 6); PupusasDev has no access to that data.</li>
 <li>WellByMe stores on your device your decision, its date and the version of the text shown (current advertising decision version: 1).</li>
-</ul>
-<p>
-<ul>
-<li><strong>European Economic Area, United Kingdom and Switzerland:</strong> you are asked for prior <strong>consent</strong> (opt-in) through the UMP form, which you can review or change later.</li>
-<li><strong>United States (states with applicable privacy laws):</strong> the model is <strong>opt-out</strong>, not prior consent. Where the law requires it, UMP will show the corresponding privacy options (for example, limiting data use or opting out of its sale or sharing).</li>
+<li><strong>Renewal:</strong> the app asks again for the health consent or the advertising decision only when the version of its text changes (current versions: 2 and 1, respectively), not every time this document is updated.</li>
 <li>If you accepted advertising and UMP indicates a privacy options form exists, you can open it in <strong>Settings → Ad privacy</strong>.</li>
-<li>The app always requests non-personalized ads and does not use clinical data for advertising, regardless of your choice.</li>
+<li><strong>Regional UMP forms (additional).</strong> European Economic Area, United Kingdom and Switzerland: UMP also asks for prior <strong>consent</strong> (opt-in), which you can review or change later. United States (states with applicable laws): the model is <strong>opt-out</strong>; where the law requires it, UMP shows the corresponding options (for example, limiting data use or opting out of its sale or sharing).</li>
 </ul>
-<p>WellByMe also asks you to accept the local processing of your health data the first time you use it and whenever this text changes.</p>
 <p>You can open this policy from <strong>Settings → Data and privacy</strong> and from the app's welcome screen.</p>
 
-<h2>6. Backup, export and sharing</h2>
+<h2>6. Legal basis and transfers to Google</h2>
+<p>This section explains what WellByMe relies on. <strong>It does not state that compliance or the legal validity of the consents is confirmed</strong>; it describes how the app collects them, with reference to El Salvador's Personal Data Protection Law (Legislative Decree No. 144, Official Gazette No. 219, volume 445, 15 November 2024) and its amendment (Legislative Decree No. 659).</p>
+<ul>
+<li><strong>Consent (arts. 26 and 27).</strong> The law requires express, free, specific, informed and individualized consent; for sensitive data, in writing with a handwritten signature "or its equivalent". WellByMe collects two separate acceptances, each with its own purpose: local processing of your health data (acceptance checkbox and button, with the text version) and advertising (its own decision with two buttons). <strong>It is not confirmed</strong> that an electronic acceptance of this kind is the "equivalent signature" that art. 26 requires for sensitive data.</li>
+<li><strong>Sensitive data (art. 37).</strong> No one is obliged to provide sensitive personal data, and you have the right not to: recording health data in WellByMe is voluntary and you can stop or delete it at any time. Advertising does not depend on that data and does not condition any health feature.</li>
+<li><strong>Transfers (arts. 40, 41 and 44).</strong> If you accept advertising, Google LLC and its affiliates process technical data (section 4) and may do so on servers outside El Salvador. <strong>WellByMe has not determined</strong> whether that communication is a "transfer" within the meaning of the law. If it were: art. 40 requires prior consent, informing the purpose (advertising, measurement and fraud prevention) and identifying the recipient (Google); art. 41, a contract with the recipient providing at least the same obligations; and art. 44 limits international transfers to countries or bodies with sufficient safeguards. WellByMe does not state that those requirements are met.</li>
+<li><strong>Applicable Google terms.</strong> According to Google's public service list, AdMob is among the services that may be governed by the <em>Google Ads Controller-Controller Data Protection Terms</em> (<a href="https://business.safety.google/adsservices/" rel="noopener">business.safety.google/adsservices</a>), while two specific AdMob features (Secure Signals and server-side impression-level ad revenue) are governed by the <em>Google Ads Data Processing Terms</em>; WellByMe 0.1.1 does not use those two features. Google also describes the mechanisms it uses for international transfers (data transfer frameworks, including the EU-U.S. Data Privacy Framework and standard contractual clauses) at <a href="https://policies.google.com/privacy/frameworks" rel="noopener">policies.google.com/privacy/frameworks</a>; these are Google's statements, not a determination about El Salvador. <strong>To be confirmed:</strong> that PupusasDev has accepted those terms in its AdMob account.</li>
+<li><strong>Google contact.</strong> For questions or requests about data Google processes, use the <a href="https://support.google.com/policies?p=privpol_privts" rel="noopener">contact channel of Google's Privacy Policy</a> and its ad controls (My Ad Center). No Google address or phone number that is not verified is published here.</li>
+</ul>
+
+<h2>7. Backup, export and sharing</h2>
 <ul>
 <li><strong>Backup:</strong> an encrypted file protected by a password you choose. It is saved where you choose. Without the password it cannot be opened and PupusasDev cannot recover it. New backups use the <strong>V2 format</strong>: segment-by-segment authenticated encryption with the Google Tink library (AES-256-GCM with per-stream keys derived through HKDF-HMAC-SHA256), from a key obtained from your password with PBKDF2-HMAC-SHA256 (600,000 iterations and a random salt). The app can also restore older <strong>V1 format</strong> backups (AES-GCM over the whole file, key derived with PBKDF2-HMAC-SHA256, header authenticated). In both formats, a weak password reduces real-world protection.</li>
 <li><strong>Export:</strong> PDF reports and CSV or ZIP files are generated on your device. They leave it only if you decide to save or share them through the system picker, with the app and recipient you choose.</li>
 </ul>
 
-<h2>7. Deleting and controlling your data</h2>
+<h2>8. Deleting and controlling your data</h2>
 <ul>
 <li>You can view, correct and delete any record inside the app.</li>
 <li><strong>ARCO-POL rights and how to exercise them.</strong> You have the rights of <strong>A</strong>ccess, <strong>R</strong>ectification, <strong>C</strong>ancellation, <strong>O</strong>pposition, <strong>P</strong>ortability, right to be forgotten (<strong>O</strong>lvido) and <strong>L</strong>imitation over your personal data. Inside the app you can exercise them directly:
@@ -104,27 +110,26 @@
 <li><strong>Cancellation and erasure:</strong> delete a record or delete all your local data from Security and backups.</li>
 <li><strong>Portability:</strong> export an encrypted backup, a PDF or a CSV.</li>
 <li><strong>Objection and limitation:</strong> you can stop recording data, turn off reminders, accept or withdraw advertising in Settings → Publicidad and, when UMP offers it for your region, change your Google choice in Settings → Ad privacy.</li>
-<li><strong>Withdrawing your acceptance:</strong> delete all your data or uninstall the app. Your ad choice is changed as described above; data Google has already received is governed by Google's controls.</li>
 </ul></li>
 <li>By email, say what you want to do (view, correct, delete, export or object) and the app version. <strong>Do not send health data by email.</strong> PupusasDev will reply within <strong>20 business days</strong>, extendable by another 20 business days for justified reasons.</li>
-<li><strong>Withdrawing consent.</strong> You can withdraw your consent at any time: by deleting your local data, uninstalling the app or writing to <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a>. Where a withdrawal is handled by email, it will be processed within <strong>5 business days</strong> of receipt.</li>
-<li>You can <strong>delete all your data</strong> from Security and backups (database, attachments, generated temporary files, alarms, notifications and preferences). This function deletes WellByMe's local data; it <strong>does not delete data Google may have received through AdMob or UMP</strong>, which is governed by Google's policies and controls. Uninstalling the app also removes the data from the device. Backups and exports you saved outside the app are yours to manage.</li>
+<li><strong>Withdrawing consent.</strong> You can withdraw your health consent at any time by deleting your local data or uninstalling the app, and advertising in Settings → Publicidad (section 5); you can also write to <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a>. Where a withdrawal is handled by email, it will be processed within <strong>5 business days</strong> of receipt.</li>
+<li>You can <strong>delete all your data</strong> from Security and backups (database, attachments, generated temporary files, alarms, notifications and preferences). This function deletes WellByMe's local data and resets your advertising decision (the app will ask again); it <strong>does not delete data Google may have received through AdMob or UMP</strong>, which is governed by Google's policies and controls. Uninstalling the app also removes the data from the device. Backups and exports you saved outside the app are yours to manage.</li>
 <li>You can write to <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a> with any privacy question or request, including exercising the rights granted by the law that applies in your country; you are not limited to in-app functions. Because PupusasDev does not receive your health data, it generally cannot access or delete it for you, but it will handle your request and guide you. For data Google processes because of advertising, also see Google's policy and ad controls (<a href="https://myadcenter.google.com/" rel="noopener">My Ad Center</a>).</li>
 </ul>
 
-<h2>8. Notifications and permissions</h2>
+<h2>9. Notifications and permissions</h2>
 <p>Reminders are local notifications; by default they show no details on the lock screen. Permissions: notifications, exact alarms (optional, for on-time reminders), device restart (to reschedule reminders), biometrics (optional lock) and Internet and network-state access (only to show advertising and manage consent). The app does not request location, contacts, camera or microphone, nor the advertising ID. Some system libraries add minor technical permissions, such as keeping the device awake briefly for reminder tasks.</p>
 
-<h2>9. Security</h2>
+<h2>10. Security</h2>
 <p>Private app storage, optional lock with biometrics or screen lock, hidden "Recents" thumbnail while the lock is on, and encrypted backup.</p>
 
-<h2>10. Children</h2>
+<h2>11. Children</h2>
 <p>WellByMe is intended <strong>exclusively for people aged 18 or older</strong> and is not offered to children or to anyone under 18. Google Play is configured to restrict access for users identified as minors. WellByMe does not include its own age-verification mechanism and does not block access by itself, and Google Play's restriction does not guarantee that all minors are identified. If you believe a minor is using it, note that health data stays only on their device and can be deleted from within the app; you can also write to <a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a>.</p>
 
-<h2>11. Changes</h2>
+<h2>12. Changes</h2>
 <p>If this policy changes materially, the app will ask again for the relevant choice (health consent or advertising decision) and the date of this document will be updated.</p>
 
-<h2>12. Contact</h2>
+<h2>13. Contact</h2>
 <p><a href="mailto:contacto@pupusasdev.com">contacto@pupusasdev.com</a> · <a href="support.html">Support</a></p>
 </article>
 
