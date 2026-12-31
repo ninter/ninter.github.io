@@ -48,6 +48,8 @@ h2{font-size:clamp(1.5rem,3.5vw,2rem)}
 .doc h2{margin-top:2rem;font-size:1.35rem}
 .meta{color:#475569}
 .lead2{font-size:1.15rem}
+.ident{list-style:none;padding:1rem 1.2rem;margin:1rem 0;background:var(--soft);border:1px solid var(--line);border-radius:14px;display:grid;gap:.35rem}
+.pending{background:#fff3cd;color:#664d03;padding:0 .3rem;border-radius:4px}
 details{border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem;margin:.7rem 0;background:#fff}
 summary{cursor:pointer;font-weight:600;color:var(--blue);padding:.7rem 0}
 .foot{background:var(--blue);color:#fff;padding:2rem 0;margin-top:2rem}
